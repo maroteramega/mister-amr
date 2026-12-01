@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مستر عمرو | منصة شرح عربي — محاضرات وامتحانات أونلاين</title>
+<meta name="description" content="منصة مستر عمرو لشرح اللغة العربية: محاضرات فيديو، واجبات، امتحانات دورية ومتابعة. نموذج تجريبي للعرض.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230e1420'/%3E%3Ctext x='50' y='68' font-size='52' font-family='Georgia,serif' fill='%23e0b34a' text-anchor='middle'%3Eع%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Amiri:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0e1420; --ink-2:#16202f; --panel:#1b2637; --line:#26334a;
+  --gold:#e0b34a; --gold-d:#b8892b; --cream:#f8f6f0; --cream-2:#efeadf;
+  --txt:#eef1f6; --mut:#9aa7bd; --dark-txt:#1a2230; --dark-mut:#5d6a7d;
+  --ok:#3fbf87; --bad:#e06a6a; --radius:18px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--dark-txt);font-family:'Cairo','Segoe UI',Tahoma,Arial,sans-serif;line-height:1.75;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:0;background:none}
+img,svg{display:block;max-width:100%}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.8rem;letter-spacing:.12em;font-weight:700;color:var(--gold-d);text-transform:uppercase}
+h1,h2,h3,h4{line-height:1.35;font-weight:900}
+h2{font-size:clamp(1.6rem,3.4vw,2.5rem)}
+.sec{padding:clamp(56px,7vw,96px) 0}
+.sec-head{display:flex;flex-direction:column;gap:10px;margin-bottom:34px}
+.sec-head p{color:var(--dark-mut);max-width:640px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 26px;border-radius:999px;font-weight:700;font-size:.98rem;transition:.25s;border:1px solid transparent}
+.btn-gold{background:linear-gradient(135deg,var(--gold),#f0cd7a);color:#22190a;box-shadow:0 12px 26px -14px rgba(184,137,43,.9)}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 18px 30px -14px rgba(184,137,43,.95)}
+.btn-ghost{border-color:rgba(224,179,74,.5);color:var(--txt)}
+.btn-ghost:hover{background:rgba(224,179,74,.12)}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-dark:hover{background:var(--ink-2)}
+.btn-out{color:var(--ink);border-color:rgba(14,20,32,.18)}
+.btn-out:hover{background:rgba(14,20,32,.05)}
+
+/* ===== demo ribbon ===== */
+#demoBar{position:relative;z-index:60;background:var(--ink);color:#cfd8e6;font-size:.82rem;text-align:center;padding:8px 14px;border-bottom:1px solid rgba(224,179,74,.25)}
+#demoBar b{color:var(--gold)}
+
+/* ===== header ===== */
+header{position:sticky;top:0;z-index:50;background:rgba(248,246,240,.86);backdrop-filter:blur(14px);border-bottom:1px solid rgba(14,20,32,.08);transition:.3s}
+header.solid{box-shadow:0 12px 30px -24px rgba(14,20,32,.6)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:18px;height:74px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo .mark{width:44px;height:44px;border-radius:14px;background:var(--ink);display:grid;place-items:center;color:var(--gold);font-family:'Amiri',serif;font-size:1.5rem;box-shadow:0 10px 20px -14px rgba(14,20,32,.9)}
+.logo b{display:block;font-size:1.05rem;font-weight:900;letter-spacing:.02em}
+.logo span{display:block;font-size:.72rem;color:var(--dark-mut);letter-spacing:.14em}
+.menu{display:flex;align-items:center;gap:6px}
+.menu a{padding:9px 14px;border-radius:999px;font-size:.92rem;font-weight:600;color:#3a4658;transition:.2s}
+.menu a:hover{background:rgba(14,20,32,.06);color:var(--ink)}
+.nav-cta{display:flex;align-items:center;gap:10px}
+#burger{display:none;width:44px;height:44px;border-radius:12px;border:1px solid rgba(14,20,32,.15);place-items:center;color:var(--ink)}
+#burger i{display:block;width:20px;height:2px;background:currentColor;position:relative}
+#burger i::before,#burger i::after{content:"";position:absolute;left:0;width:20px;height:2px;background:currentColor}
+#burger i::before{top:-6px}#burger i::after{top:6px}
+
+/* ===== hero ===== */
+.hero{position:relative;background:radial-gradient(1100px 520px at 85% -10%,rgba(224,179,74,.18),transparent 60%),linear-gradient(160deg,var(--ink) 0%,#111a28 55%,#0b1220 100%);color:var(--txt);overflow:hidden;padding:clamp(56px,7vw,96px) 0 0}
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:1px;background:linear-gradient(90deg,transparent,rgba(224,179,74,.5),transparent)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,4vw,60px);align-items:center}
+.hero h1{font-size:clamp(2rem,4.6vw,3.4rem);margin:14px 0 16px}
+.hero h1 em{font-style:normal;color:var(--gold);position:relative}
+.hero p.lead{color:#c2ccdc;max-width:52ch;font-size:1.02rem}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.hero-trust{display:flex;flex-wrap:wrap;gap:18px;margin-top:26px;color:#9fb0c9;font-size:.85rem}
+.hero-trust span{display:inline-flex;align-items:center;gap:8px}
+.hero-trust b{color:var(--gold);font-weight:800}
+.hero-card{position:relative;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.12);border-radius:26px;padding:18px;box-shadow:0 40px 80px -50px rgba(0,0,0,.9)}
+.hero-card .frame{border-radius:18px;overflow:hidden;background:#0a1018;position:relative;aspect-ratio:16/10;display:grid;place-items:center}
+.hero-card .frame .play{width:74px;height:74px;border-radius:50%;background:rgba(224,179,74,.16);border:1px solid rgba(224,179,74,.5);display:grid;place-items:center;color:var(--gold);font-size:1.4rem}
+.hero-card .frame .chalk{position:absolute;inset:0;opacity:.16;background-image:repeating-linear-gradient(0deg,transparent 0 26px,rgba(255,255,255,.14) 26px 27px)}
+.hero-card .cap{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;font-size:.85rem;color:#b9c6da}
+.hero-card .cap b{color:#fff;font-weight:700}
+.tag-demo{font-size:.68rem;letter-spacing:.14em;color:var(--gold);border:1px solid rgba(224,179,74,.45);border-radius:999px;padding:4px 10px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.1);border-top:1px solid rgba(255,255,255,.1);margin-top:clamp(36px,5vw,64px)}
+.stats div{background:#0c1420;padding:22px 16px;text-align:center}
+.stats b{display:block;font-size:clamp(1.3rem,2.4vw,1.9rem);color:var(--gold);font-weight:900}
+.stats span{font-size:.8rem;color:#93a3bb}
+
+/* ===== courses ===== */
+.courses{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.course{background:#fff;border:1px solid rgba(14,20,32,.08);border-radius:var(--radius);padding:24px;display:flex;flex-direction:column;gap:12px;transition:.3s;position:relative;overflow:hidden}
+.course::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:linear-gradient(90deg,var(--gold),transparent)}
+.course:hover{transform:translateY(-4px);box-shadow:0 30px 50px -40px rgba(14,20,32,.7);border-color:rgba(224,179,74,.45)}
+.course .ic{width:46px;height:46px;border-radius:14px;background:rgba(224,179,74,.14);color:var(--gold-d);display:grid;place-items:center;font-weight:900}
+.course h3{font-size:1.12rem}
+.course p{font-size:.88rem;color:var(--dark-mut);min-height:44px}
+.course ul{list-style:none;display:flex;flex-direction:column;gap:6px;font-size:.85rem;color:#404b5c}
+.course ul li::before{content:"✓";color:var(--ok);font-weight:900;margin-inline-end:8px}
+.course .row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:14px;border-top:1px dashed rgba(14,20,32,.12)}
+.course .price{font-weight:900;font-size:1.05rem;color:var(--ink)}
+.course .price small{display:block;font-size:.7rem;color:var(--dark-mut);font-weight:600}
+.link-more{font-size:.85rem;font-weight:700;color:var(--gold-d);display:inline-flex;gap:6px;align-items:center}
+.link-more:hover{gap:10px}
+
+/* ===== lectures ===== */
+.lectures{background:var(--ink);color:var(--txt);position:relative;overflow:hidden}
+.lectures::before{content:"";position:absolute;inset:-30% -10% auto auto;width:520px;height:520px;background:radial-gradient(circle,rgba(224,179,74,.16),transparent 65%)}
+.lectures .sec-head p{color:#a9b8cd}
+.lectures .sec-head .eyebrow{color:var(--gold)}
+.lec-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.lec-tabs button{padding:9px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.16);color:#c6d1e0;font-size:.85rem;font-weight:600;transition:.2s}
+.lec-tabs button.on{background:var(--gold);color:#22190a;border-color:var(--gold)}
+.lec-list{display:grid;gap:12px}
+.lec{display:grid;grid-template-columns:64px 1fr auto;gap:16px;align-items:center;background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:16px 18px;transition:.25s}
+.lec:hover{border-color:rgba(224,179,74,.45);transform:translateX(-4px)}
+.lec .num{width:54px;height:54px;border-radius:14px;background:rgba(224,179,74,.12);color:var(--gold);display:grid;place-items:center;font-weight:900;font-size:1.1rem;border:1px solid rgba(224,179,74,.3)}
+.lec h4{font-size:1rem;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.lec .meta{display:flex;flex-wrap:wrap;gap:14px;color:#93a3bb;font-size:.78rem;margin-top:6px}
+.lec .meta span{display:inline-flex;align-items:center;gap:6px}
+.lec .done{font-size:.7rem;color:var(--ok);border:1px solid rgba(63,191,135,.4);border-radius:999px;padding:2px 8px;font-weight:700}
+.lec .open{width:42px;height:42px;border-radius:12px;border:1px solid rgba(255,255,255,.16);color:#fff;display:grid;place-items:center;transition:.2s}
+.lec:hover .open{background:var(--gold);color:#22190a;border-color:var(--gold)}
+.progress-note{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:22px;color:#9fb0c9;font-size:.85rem}
+.pbar{flex:1;min-width:180px;height:8px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden}
+.pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),#f3d795);transition:width .5s}
+
+/* ===== modal ===== */
+.modal{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(6,10,16,.72);backdrop-filter:blur(6px)}
+.modal.on{display:flex}
+.modal-box{width:min(880px,100%);max-height:92vh;overflow:auto;background:var(--cream);border-radius:22px;box-shadow:0 60px 120px -50px #000;animation:pop .28s ease}
+@keyframes pop{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
+.modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:20px 22px;background:var(--ink);color:#fff}
+.modal-head h3{font-size:1.15rem}
+.modal-head p{font-size:.8rem;color:#9fb0c9;margin-top:4px}
+.modal-head button{width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.1);color:#fff;font-size:1.1rem}
+.modal-body{padding:22px}
+.vid-tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.vid-tabs button{padding:9px 16px;border-radius:10px;background:#fff;border:1px solid rgba(14,20,32,.12);font-size:.85rem;font-weight:700;color:#39455a}
+.vid-tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.player{aspect-ratio:16/9;border-radius:16px;background:linear-gradient(160deg,#101a27,#0a1119);display:grid;place-items:center;color:#8fa0b8;text-align:center;padding:20px;border:1px solid rgba(14,20,32,.1)}
+.player .play{width:66px;height:66px;border-radius:50%;background:rgba(224,179,74,.14);border:1px solid rgba(224,179,74,.45);display:grid;place-items:center;color:var(--gold);font-size:1.3rem;margin:0 auto 12px}
+.player small{display:block;font-size:.78rem;color:#7c8da5;margin-top:6px}
+.lec-files{display:grid;gap:10px;margin-top:18px}
+.file-row{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff;border:1px solid rgba(14,20,32,.1);border-radius:12px;padding:12px 14px;font-size:.88rem}
+.file-row span{display:inline-flex;align-items:center;gap:10px}
+.file-row .b{font-size:.72rem;font-weight:700;color:var(--gold-d);border:1px solid rgba(224,179,74,.4);border-radius:999px;padding:3px 9px}
+.modal-foot{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;padding:0 22px 22px}
+
+/* ===== exams ===== */
+.exams{display:grid;grid-template-columns:1.1fr .9fr;gap:26px;align-items:start}
+.exam-cards{display:grid;gap:14px}
+.exam{background:#fff;border:1px solid rgba(14,20,32,.08);border-radius:16px;padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px;transition:.25s}
+.exam:hover{border-color:rgba(224,179,74,.5);box-shadow:0 24px 40px -36px rgba(14,20,32,.8)}
+.exam h4{font-size:1rem}
+.exam .meta{font-size:.78rem;color:var(--dark-mut);margin-top:4px;display:flex;gap:12px;flex-wrap:wrap}
+.quiz{background:var(--ink);color:var(--txt);border-radius:20px;padding:24px;position:sticky;top:96px}
+.quiz h3{font-size:1.05rem;margin-bottom:6px}
+.quiz .q-meta{font-size:.78rem;color:#9fb0c9;margin-bottom:16px}
+.q{padding:16px 0;border-top:1px solid rgba(255,255,255,.1)}
+.q:first-of-type{border-top:0;padding-top:0}
+.q p{font-size:.92rem;font-weight:700;margin-bottom:10px}
+.q label{display:flex;align-items:center;gap:10px;padding:9px 12px;border:1px solid rgba(255,255,255,.12);border-radius:10px;margin-bottom:8px;font-size:.86rem;cursor:pointer;transition:.2s;color:#c8d4e4}
+.q label:hover{border-color:rgba(224,179,74,.5)}
+.q label.right{border-color:var(--ok);background:rgba(63,191,135,.12);color:#d8f5e8}
+.q label.wrong{border-color:var(--bad);background:rgba(224,106,106,.12);color:#ffdede}
+.q input{accent-color:var(--gold)}
+.quiz-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;flex-wrap:wrap}
+.score{font-size:.86rem;color:#9fb0c9}
+.score b{color:var(--gold);font-size:1.05rem}
+
+/* ===== about ===== */
+.about{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(24px,4vw,56px);align-items:center}
+.about .portrait{aspect-ratio:4/5;border-radius:24px;background:linear-gradient(160deg,#1b2637,#0e1420);position:relative;overflow:hidden;display:grid;place-items:end center;padding:22px;color:#9fb0c9;border:1px solid rgba(14,20,32,.1)}
+.about .portrait .glow{position:absolute;inset:auto -20% -30% -20%;height:70%;background:radial-gradient(circle at 50% 0,rgba(224,179,74,.35),transparent 65%)}
+.about .portrait .big{position:absolute;inset:0;display:grid;place-items:center;font-family:'Amiri',serif;font-size:clamp(4rem,12vw,9rem);color:rgba(224,179,74,.16)}
+.about .portrait .badge{position:relative;z-index:2;background:rgba(10,16,24,.7);border:1px solid rgba(224,179,74,.35);border-radius:999px;padding:6px 14px;font-size:.75rem;color:var(--gold)}
+.about ul{list-style:none;display:grid;gap:12px;margin-top:22px}
+.about ul li{display:flex;gap:12px;align-items:flex-start;font-size:.92rem;color:#3d4859}
+.about ul li b{color:var(--ink)}
+.about ul li .dot{flex:0 0 26px;height:26px;border-radius:9px;background:rgba(224,179,74,.16);color:var(--gold-d);display:grid;place-items:center;font-size:.8rem;font-weight:900;margin-top:2px}
+
+/* ===== testimonials ===== */
+.reviews{background:var(--cream-2)}
+.rev-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.rev{background:#fff;border-radius:18px;padding:22px;border:1px solid rgba(14,20,32,.07);display:flex;flex-direction:column;gap:12px}
+.rev .stars{color:var(--gold-d);letter-spacing:3px;font-size:.95rem}
+.rev p{font-size:.9rem;color:#3d4859}
+.rev .who{display:flex;align-items:center;gap:10px;margin-top:auto;font-size:.82rem;color:var(--dark-mut)}
+.rev .who i{width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--gold);display:grid;place-items:center;font-style:normal;font-weight:900;font-size:.8rem}
+
+/* ===== contact ===== */
+.cta{background:linear-gradient(150deg,var(--ink),#0b1220);color:var(--txt);border-radius:26px;padding:clamp(28px,4vw,48px);display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center;position:relative;overflow:hidden}
+.cta::before{content:"";position:absolute;inset:-40% -10% auto auto;width:420px;height:420px;background:radial-gradient(circle,rgba(224,179,74,.22),transparent 62%)}
+.cta h2{font-size:clamp(1.4rem,3vw,2.1rem)}
+.cta p{color:#b7c4d8;margin-top:10px;font-size:.95rem}
+.cta .fields{display:grid;gap:10px;position:relative;z-index:2}
+.cta input,.cta select{width:100%;padding:13px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#fff;font-family:inherit;font-size:.9rem}
+.cta input::placeholder{color:#8b9bb3}
+.cta select option{color:#111}
+
+/* ===== footer ===== */
+footer{background:#080d15;color:#8fa0b8;padding:44px 0 26px;margin-top:0}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px}
+footer h4{color:#fff;font-size:.95rem;margin-bottom:12px}
+footer a:hover{color:var(--gold)}
+footer ul{list-style:none;display:grid;gap:8px;font-size:.86rem}
+.foot-bottom{margin-top:28px;padding-top:18px;border-top:1px solid rgba(255,255,255,.08);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:.78rem}
+.float-wa{position:fixed;inset:auto 18px 18px auto;z-index:70;display:inline-flex;align-items:center;gap:10px;background:#1f9d55;color:#fff;padding:12px 18px;border-radius:999px;font-weight:800;font-size:.88rem;box-shadow:0 18px 34px -16px rgba(31,157,85,.9);transition:.25s}
+.float-wa:hover{transform:translateY(-3px)}
+.float-wa svg{width:20px;height:20px}
+.toast{position:fixed;inset:auto 50% 22px auto;transform:translateX(50%) translateY(20px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:12px;font-size:.85rem;opacity:0;pointer-events:none;transition:.3s;z-index:100}
+.toast.on{opacity:1;transform:translateX(50%)}
+
+@media(max-width:980px){
+  .hero-grid,.about,.exams,.cta,.foot-grid{grid-template-columns:1fr}
+  .hero-card{order:-1}
+  .quiz{position:static}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .menu{display:none;position:absolute;inset:74px 0 auto 0;background:var(--cream);flex-direction:column;align-items:stretch;padding:12px;gap:4px;border-bottom:1px solid rgba(14,20,32,.1);box-shadow:0 30px 40px -34px #000}
+  .menu.on{display:flex}
+  .menu a{padding:12px 14px;border-radius:10px}
+  #burger{display:grid}
+  .nav-cta .btn{display:none}
+  .lec{grid-template-columns:52px 1fr;gap:12px}
+  .lec .open{display:none}
+  .float-wa span{display:none}
+  .float-wa{padding:14px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="demoBar">نموذج تجريبي (Demo) — الأسماء والأسعار والفيديوهات كلها أمثلة للعرض. <b>مستر عمرو</b> · واتساب 01067763081</div>
+
+<header id="siteHeader">
+  <div class="wrap nav">
+    <a class="logo" href="#top">
+      <span class="mark">ع</span>
+      <span><b>مستر عمرو</b><span>منصة اللغة العربية</span></span>
+    </a>
+    <nav class="menu" id="menu">
+      <a href="#courses">الكورسات</a>
+      <a href="#lectures">المحاضرات</a>
+      <a href="#exams">الامتحانات</a>
+      <a href="#about">عن المستر</a>
+      <a href="#contact">تواصل</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-gold" href="#contact">احجز مكانك</a>
+      <button id="burger" aria-label="القائمة"><i></i></button>
+    </div>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow" style="color:var(--gold)">لأولى وتانية ثانوي · شرح عربي</span>
+        <h1>الشرح كامل، <em>والواجب</em> والامتحان كمان.</h1>
+        <p class="lead">كل محاضرة فيها 3 فيديوهات: شرح، واجب، وحل. مع ملفات PDF وامتحان بعد كل محاضرة، ومتابعة على واتساب. منصة واحدة بدل ما تدور على الفيديوهات في كل حتة.</p>
+        <div class="hero-actions">
+          <a class="btn btn-gold" href="#lectures">ابدأ المحاضرة الأولى</a>
+          <a class="btn btn-ghost" href="#exams">شوف امتحان تجريبي</a>
+        </div>
+        <div class="hero-trust">
+          <span>✓ <b>12</b> محاضرة جاهزة</span>
+          <span>✓ <b>3</b> فيديوهات لكل محاضرة</span>
+          <span>✓ متابعة واجبات على واتساب</span>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="frame">
+          <div class="chalk"></div>
+          <div>
+            <div class="play">▶</div>
+            <div style="text-align:center;margin-top:12px;font-size:.82rem;color:#93a3bb">مكان فيديو الشرح — بيتحط هنا فيديو المستر</div>
+          </div>
+        </div>
+        <div class="cap">
+          <span><b>المحاضرة 01 — البلاغة: التشبيه</b><br>3 فيديوهات · ملف PDF · امتحان 10 أسئلة</span>
+          <span class="tag-demo">DEMO</span>
+        </div>
+      </div>
+    </div>
+    <div class="stats">
+      <div><b>12</b><span>محاضرة</span></div>
+      <div><b>36</b><span>فيديو شرح وواجب وحل</span></div>
+      <div><b>12</b><span>امتحان دوري</span></div>
+      <div><b>24/7</b><span>أسئلة على واتساب</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="courses">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">الكورسات</span>
+      <h2>اختار كورسك وابدأ من أول محاضرة</h2>
+      <p>كل كورس فيه محاضرات مرتبة، واجب بعد كل شرح، وامتحان في آخر كل وحدة. الأسعار والمواعيد هنا أمثلة للعرض.</p>
+    </div>
+    <div class="courses">
+      <article class="course">
+        <span class="ic">١</span>
+        <h3>عربي — أولى ثانوي</h3>
+        <p>بلاغة ونصوص وقواعد، من أول السنة لآخر المنهج.</p>
+        <ul><li>12 محاضرة</li><li>امتحان بعد كل محاضرة</li><li>ملخصات PDF</li></ul>
+        <div class="row"><div class="price">250 <small>جنيه / الشهر</small></div><a class="link-more" href="#lectures">شوف المحاضرات ←</a></div>
+      </article>
+      <article class="course">
+        <span class="ic">٢</span>
+        <h3>عربي — تانية ثانوي</h3>
+        <p>نحو وبلاغة وأدب، بشرح مبسط وأمثلة من الامتحانات.</p>
+        <ul><li>12 محاضرة</li><li>حل امتحانات سنوات سابقة</li><li>واجب مُصحَّح</li></ul>
+        <div class="row"><div class="price">300 <small>جنيه / الشهر</small></div><a class="link-more" href="#lectures">شوف المحاضرات ←</a></div>
+      </article>
+      <article class="course">
+        <span class="ic">٣</span>
+        <h3>مراجعة البلاغة</h3>
+        <p>مراجعة مركزة على التشبيه والاستعارة والكناية والمجاز.</p>
+        <ul><li>4 محاضرات مكثفة</li><li>50 سؤال اختيار</li><li>ورقة غش ذكية</li></ul>
+        <div class="row"><div class="price">120 <small>جنيه / الكورس</small></div><a class="link-more" href="#lectures">شوف المحاضرات ←</a></div>
+      </article>
+      <article class="course">
+        <span class="ic">٤</span>
+        <h3>النحو من الصفر</h3>
+        <p>الإعراب خطوة بخطوة، مع تدريبات على كل قاعدة.</p>
+        <ul><li>8 محاضرات</li><li>تدريبات إعراب</li><li>متابعة أسبوعية</li></ul>
+        <div class="row"><div class="price">180 <small>جنيه / الكورس</small></div><a class="link-more" href="#lectures">شوف المحاضرات ←</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec lectures" id="lectures">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">المحاضرات</span>
+      <h2 style="color:#fff">كل محاضرة = شرح + واجب + حل</h2>
+      <p>دوس على أي محاضرة تتفتح وتلاقي التلات فيديوهات والملفات والامتحان. علامة ✓ بتظهر على المحاضرات اللي خلصتها.</p>
+    </div>
+    <div class="lec-tabs" id="lecTabs">
+      <button class="on" data-c="all">الكل</button>
+      <button data-c="1">أولى ثانوي</button>
+      <button data-c="2">تانية ثانوي</button>
+      <button data-c="3">مراجعة البلاغة</button>
+      <button data-c="4">النحو</button>
+    </div>
+    <div class="lec-list" id="lecList"></div>
+    <div class="progress-note">
+      <span>تقدّمك: <b id="progTxt" style="color:var(--gold)">0 / 12</b> محاضرة</span>
+      <div class="pbar"><i id="progBar"></i></div>
+      <a class="btn btn-ghost" href="#contact" style="padding:10px 18px;font-size:.85rem">اعمل حسابك على المنصة</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="exams">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">الامتحانات</span>
+      <h2>امتحن نفسك بعد كل محاضرة</h2>
+      <p>كل امتحان بيطلعلك الدرجة على طول ويوريك الإجابات الصح. جرّب الامتحان التجريبي اللي على الشمال — 3 أسئلة بس.</p>
+    </div>
+    <div class="exams">
+      <div class="exam-cards">
+        <article class="exam"><div><h4>امتحان المحاضرة 01 — التشبيه</h4><div class="meta"><span>10 أسئلة</span><span>15 دقيقة</span><span>اختيار من متعدد</span></div></div><a class="btn btn-out btn-sm" href="#quiz" style="padding:10px 18px;font-size:.82rem">ابدأ</a></article>
+        <article class="exam"><div><h4>امتحان المحاضرة 02 — الاستعارة</h4><div class="meta"><span>10 أسئلة</span><span>15 دقيقة</span><span>اختيار من متعدد</span></div></div><a class="btn btn-out" href="#quiz" style="padding:10px 18px;font-size:.82rem">ابدأ</a></article>
+        <article class="exam"><div><h4>امتحان الوحدة الأولى — بلاغة</h4><div class="meta"><span>20 سؤال</span><span>30 دقيقة</span><span>درجة من 20</span></div></div><a class="btn btn-out" href="#quiz" style="padding:10px 18px;font-size:.82rem">ابدأ</a></article>
+        <article class="exam"><div><h4>امتحان النحو — الوحدة الأولى</h4><div class="meta"><span>15 سؤال</span><span>20 دقيقة</span><span>إعراب + اختيار</span></div></div><a class="btn btn-out" href="#quiz" style="padding:10px 18px;font-size:.82rem">ابدأ</a></article>
+      </div>
+      <aside class="quiz" id="quiz">
+        <h3>امتحان تجريبي — البلاغة</h3>
+        <div class="q-meta">3 أسئلة · اختيار من متعدد · بيتصحح على طول</div>
+        <div id="quizQs"></div>
+        <div class="quiz-foot">
+          <button class="btn btn-gold" id="quizSubmit" style="padding:11px 22px;font-size:.88rem">صحّح الامتحان</button>
+          <span class="score" id="quizScore">لسه ما جاوبتش</span>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="about">
+  <div class="wrap about">
+    <div class="portrait">
+      <div class="glow"></div>
+      <div class="big">ع</div>
+      <span class="badge">صورة المستر — مكانها هنا</span>
+    </div>
+    <div>
+      <span class="eyebrow">عن المستر</span>
+      <h2>أنا عمرو، بشرح عربي بطريقة تخلّيك تفهم قبل ما تحفظ</h2>
+      <p style="color:var(--dark-mut);margin-top:14px">النص ده مكانه للتجربة — صاحب المنصة يكتب سيرته هنا: خبرته في التدريس، المدارس أو السناتر اللي درّس فيها، وعدد الطلبة اللي ساعدهم. الأنسب إنه يتكتب بصيغة قصيرة وواضحة، جملتين أو تلاتة.</p>
+      <ul>
+        <li><span class="dot">✓</span><span><b>شرح على السبورة:</b> كل قاعدة بشرحها بأمثلة من الامتحانات، مش حفظ.</span></li>
+        <li><span class="dot">✓</span><span><b>واجب بعد كل محاضرة:</b> بتبعتهولي وأنا بصححه وأرد عليك.</span></li>
+        <li><span class="dot">✓</span><span><b>امتحان بعد كل وحدة:</b> بتعرف مستواك قبل الامتحان الحقيقي.</span></li>
+      </ul>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px">
+        <a class="btn btn-dark" href="#contact">احجز حصة تجريبية</a>
+        <a class="btn btn-out" href="#lectures">اتفرج على محاضرة</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec reviews">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">آراء الطلبة</span>
+      <h2>كلام الطلبة (أمثلة للعرض)</h2>
+    </div>
+    <div class="rev-grid">
+      <article class="rev"><div class="stars">★★★★★</div><p>"كنت بكره البلاغة، دلوقتي بقيت بحلها وأنا مطمن. الواجب اللي بيتصحح هو اللي فرق معايا."</p><div class="who"><i>م</i><span>مريم · أولى ثانوي</span></div></article>
+      <article class="rev"><div class="stars">★★★★★</div><p>"الفيديوهات قصيرة ومش بتطوّل. بحل الواجب وأبعته وألاقي رد بنفس اليوم."</p><div class="who"><i>ي</i><span>يوسف · تانية ثانوي</span></div></article>
+      <article class="rev"><div class="stars">★★★★☆</div><p>"أحسن حاجة إن كل حاجة في مكان واحد: الفيديو والملف والامتحان. مش بضيع وقت أدور."</p><div class="who"><i>س</i><span>سلمى · أولى ثانوي</span></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="contact">
+  <div class="wrap">
+    <div class="cta">
+      <div>
+        <h2>عايز تبدأ؟ ابعت اسمك ورقمك وأنا أرد عليك على واتساب</h2>
+        <p>الحجز بيتم على واتساب. اكتب اسمك ورقمك هنا، والزرار هيجهزلك رسالة جاهزة تبعتها في ثانية. (ده نموذج تجريبي، مش بيسجل حاجة على سيرفر.)</p>
+      </div>
+      <form class="fields" id="bookForm">
+        <input type="text" id="bName" placeholder="اسمك" required>
+        <input type="tel" id="bPhone" placeholder="رقم الواتساب" required>
+        <select id="bCourse">
+          <option>عربي — أولى ثانوي</option>
+          <option>عربي — تانية ثانوي</option>
+          <option>مراجعة البلاغة</option>
+          <option>النحو من الصفر</option>
+        </select>
+        <button class="btn btn-gold" type="submit" style="width:100%">جهّز رسالة الواتساب</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="logo" style="margin-bottom:12px">
+          <span class="mark" style="background:#111a28">ع</span>
+          <span><b style="color:#fff">مستر عمرو</b><span style="color:#7c8da5">منصة اللغة العربية</span></span>
+        </div>
+        <p style="font-size:.86rem;max-width:36ch">منصة شرح عربي فيها محاضرات فيديو وواجبات وامتحانات. صفحة نموذجية للعرض — المحتوى والأسعار أمثلة.</p>
+      </div>
+      <div>
+        <h4>المنصة</h4>
+        <ul>
+          <li><a href="#courses">الكورسات</a></li>
+          <li><a href="#lectures">المحاضرات</a></li>
+          <li><a href="#exams">الامتحانات</a></li>
+          <li><a href="#about">عن المستر</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>تواصل</h4>
+        <ul>
+          <li><a href="https://wa.me/201067763081" target="_blank" rel="noopener">واتساب: 01067763081</a></li>
+          <li>الحجز: من 4 العصر لـ 10 بالليل</li>
+          <li>الرد على الأسئلة: خلال ساعات</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="yr"></span> مستر عمرو — كل الحقوق محفوظة.</span>
+      <span>نموذج تجريبي · صفحة واحدة · تعمل على الموبايل</span>
+    </div>
+  </div>
+</footer>
+
+<a class="float-wa" id="waFloat" href="#" target="_blank" rel="noopener" aria-label="واتساب">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2m0 18.15h-.01c-1.53 0-3.03-.41-4.34-1.19l-.31-.18-3.22.84.86-3.14-.2-.32a8.2 8.2 0 0 1-1.26-4.35c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.26.86 5.81 2.41a8.16 8.16 0 0 1 2.41 5.82c0 4.54-3.7 8.24-8.24 8.24m4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29"/></svg>
+  <span>كلّم المستر على واتساب</span>
+</a>
+<div class="toast" id="toast">تم</div>
+
+<div class="modal" id="lecModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <div><h3 id="mTitle">محاضرة</h3><p id="mSub">—</p></div>
+      <button id="mClose" aria-label="إغلاق">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="vid-tabs" id="vidTabs">
+        <button class="on" data-v="0">1. فيديو الشرح</button>
+        <button data-v="1">2. فيديو الواجب</button>
+        <button data-v="2">3. فيديو الحل</button>
+      </div>
+      <div class="player">
+        <div>
+          <div class="play">▶</div>
+          <div id="vidLabel">فيديو الشرح</div>
+          <small>مكان الفيديو — صاحب المنصة بيرفع الفيديو هنا (يوتيوب أو استضافة).</small>
+        </div>
+      </div>
+      <div class="lec-files">
+        <div class="file-row"><span>📄 ملخص المحاضرة (PDF)</span><span class="b">ملف تجريبي</span></div>
+        <div class="file-row"><span>📝 ورقة الواجب (PDF)</span><span class="b">ملف تجريبي</span></div>
+        <div class="file-row"><span>🎯 امتحان المحاضرة</span><span class="b">10 أسئلة</span></div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-dark" id="mDone" style="padding:11px 20px;font-size:.86rem">علّم إن المحاضرة خلصت</button>
+      <a class="btn btn-out" id="mWa" href="#" target="_blank" rel="noopener" style="padding:11px 20px;font-size:.86rem">اسأل المستر على واتساب</a>
+    </div>
+  </div>
+</div>
+
+<script>
+const WA = "201067763081";
+document.getElementById("yr").textContent = new Date().getFullYear();
+const $ = (s) => document.querySelector(s);
+const $$ = (s) => Array.from(document.querySelectorAll(s));
+
+/* header + menu */
+const head = $("#siteHeader");
+addEventListener("scroll", () => head.classList.toggle("solid", scrollY > 12), {passive:true});
+const menu = $("#menu");
+$("#burger").addEventListener("click", () => menu.classList.toggle("on"));
+$$("#menu a").forEach(a => a.addEventListener("click", () => menu.classList.remove("on")));
+
+/* toast */
+let toastT;
+function toast(msg){
+  const t = $("#toast"); t.textContent = msg; t.classList.add("on");
+  clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), 2200);
+}
+function waLink(text){ return "https://wa.me/" + WA + "?text=" + encodeURIComponent(text); }
+$("#waFloat").href = waLink("السلام عليكم مستر عمرو، عايز أسأل عن المنصة والمحاضرات.");
+
+/* lectures */
+const LECTURES = [
+  {n:1,  c:1, t:"البلاغة — التشبيه وأركانه",      d:"12:40", q:10},
+  {n:2,  c:1, t:"البلاغة — الاستعارة والكناية",    d:"14:05", q:10},
+  {n:3,  c:1, t:"النصوص — نص قرآني: تحليل",        d:"11:30", q:10},
+  {n:4,  c:1, t:"النحو — المبتدأ والخبر",          d:"13:15", q:10},
+  {n:5,  c:1, t:"النحو — كان وأخواتها",            d:"12:10", q:10},
+  {n:6,  c:1, t:"القراءة — مهارات الفهم",          d:"10:50", q:10},
+  {n:7,  c:2, t:"الأدب — مدرسة الإحياء",           d:"15:20", q:10},
+  {n:8,  c:2, t:"النحو — إعراب الفعل المضارع",     d:"13:45", q:10},
+  {n:9,  c:2, t:"البلاغة — المجاز المرسل",         d:"12:25", q:10},
+  {n:10, c:3, t:"مراجعة البلاغة — أسئلة سنوات",    d:"18:00", q:20},
+  {n:11, c:4, t:"النحو — تدريبات إعراب مكثفة",     d:"16:30", q:15},
+  {n:12, c:4, t:"النحو — إعراب الجمل",             d:"14:40", q:15},
+];
+const CN = {1:"أولى ثانوي", 2:"تانية ثانوي", 3:"مراجعة البلاغة", 4:"النحو"};
+const KEY = "mister_amr_done_v1";
+let done = JSON.parse(localStorage.getItem(KEY) || "[]");
+let filter = "all";
+
+function renderLec(){
+  const list = $("#lecList");
+  list.innerHTML = LECTURES.filter(l => filter === "all" || String(l.c) === filter).map(l => `
+    <article class="lec" data-n="${l.n}">
+      <div class="num">${String(l.n).padStart(2,"0")}</div>
+      <div>
+        <h4>${l.t} ${done.includes(l.n) ? '<span class="done">خلصتها ✓</span>' : ''}</h4>
+        <div class="meta">
+          <span>🎬 3 فيديوهات</span><span>⏱ ${l.d}</span><span>📝 امتحان ${l.q} أسئلة</span><span>${CN[l.c]}</span>
+        </div>
+      </div>
+      <button class="open" aria-label="افتح المحاضرة">▶</button>
+    </article>`).join("");
+  $$(".lec").forEach(el => el.addEventListener("click", () => openLec(+el.dataset.n)));
+  updateProgress();
+}
+function updateProgress(){
+  $("#progTxt").textContent = done.length + " / " + LECTURES.length;
+  $("#progBar").style.width = Math.round(done.length / LECTURES.length * 100) + "%";
+}
+$$("#lecTabs button").forEach(b => b.addEventListener("click", () => {
+  $$("#lecTabs button").forEach(x => x.classList.remove("on"));
+  b.classList.add("on"); filter = b.dataset.c; renderLec();
+}));
+renderLec();
+
+/* lecture modal */
+let current = null;
+function openLec(n){
+  current = LECTURES.find(l => l.n === n);
+  $("#mTitle").textContent = "المحاضرة " + String(n).padStart(2,"0") + " — " + current.t;
+  $("#mSub").textContent = CN[current.c] + " · 3 فيديوهات · ملفات PDF · امتحان " + current.q + " أسئلة";
+  $("#mWa").href = waLink("السلام عليكم مستر عمرو، عندي سؤال في المحاضرة " + n + " (" + current.t + ").");
+  $("#vidTabs").querySelectorAll("button").forEach((b,i) => b.classList.toggle("on", i === 0));
+  $("#vidLabel").textContent = "فيديو الشرح";
+  $("#mDone").textContent = done.includes(n) ? "تم — إلغاء العلامة" : "علّم إن المحاضرة خلصت";
+  $("#lecModal").classList.add("on");
+  document.body.style.overflow = "hidden";
+}
+function closeLec(){
+  $("#lecModal").classList.remove("on");
+  document.body.style.overflow = "";
+}
+$("#mClose").addEventListener("click", closeLec);
+$("#lecModal").addEventListener("click", e => { if (e.target.id === "lecModal") closeLec(); });
+addEventListener("keydown", e => { if (e.key === "Escape") closeLec(); });
+$$("#vidTabs button").forEach(b => b.addEventListener("click", () => {
+  $$("#vidTabs button").forEach(x => x.classList.remove("on"));
+  b.classList.add("on");
+  $("#vidLabel").textContent = ["فيديو الشرح","فيديو الواجب","فيديو الحل"][+b.dataset.v];
+}));
+$("#mDone").addEventListener("click", () => {
+  if (!current) return;
+  if (done.includes(current.n)) done = done.filter(x => x !== current.n);
+  else { done.push(current.n); toast("تمام، اتعلّمت إنك خلصت المحاضرة " + current.n); }
+  localStorage.setItem(KEY, JSON.stringify(done));
+  closeLec(); renderLec();
+});
+
+/* quiz */
+const QUIZ = [
+  {q:"«العلمُ نورٌ» — نوع الصورة في التعبير ده إيه؟", a:["تشبيه بليغ","استعارة مكنية","كناية","مجاز مرسل"], r:0},
+  {q:"في «رأيتُ أسدًا يخطب» — التشبيه هنا إيه؟", a:["تشبيه مرسل مفصل","تشبيه بليغ","تشبيه مجمل","مش تشبيه"], r:2},
+  {q:"«كثيرُ الرمادِ» كناية عن إيه؟", a:["الكرم","البخل","القوة","الغنى"], r:0},
+];
+$("#quizQs").innerHTML = QUIZ.map((item,i) => `
+  <div class="q" data-i="${i}">
+    <p>${i+1}. ${item.q}</p>
+    ${item.a.map((opt,j) => `<label><input type="radio" name="q${i}" value="${j}"> ${opt}</label>`).join("")}
+  </div>`).join("");
+
+$("#quizSubmit").addEventListener("click", () => {
+  let score = 0, answered = 0;
+  QUIZ.forEach((item,i) => {
+    const box = document.querySelector('.q[data-i="' + i + '"]');
+    const picked = box.querySelector("input:checked");
+    box.querySelectorAll("label").forEach(l => l.classList.remove("right","wrong"));
+    if (!picked) return;
+    answered++;
+    const val = +picked.value;
+    box.querySelectorAll("label")[item.r].classList.add("right");
+    if (val === item.r) score++; else box.querySelectorAll("label")[val].classList.add("wrong");
+  });
+  $("#quizScore").innerHTML = answered === 0 ? "اختار إجابة الأول" :
+    `درجتك: <b>${score} / ${QUIZ.length}</b> — ${score === QUIZ.length ? "ممتاز!" : score >= 2 ? "كويس، راجع الغلط" : "راجع المحاضرة تاني"}`;
+});
+
+/* booking */
+$("#bookForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const name = $("#bName").value.trim(), phone = $("#bPhone").value.trim(), course = $("#bCourse").value;
+  if (!name || !phone) { toast("اكتب اسمك ورقمك الأول"); return; }
+  const msg = "السلام عليكم مستر عمرو،\nاسمي: " + name + "\nرقمي: " + phone + "\nعايز أحجز في: " + course;
+  window.open(waLink(msg), "_blank");
+  toast("جهزتلك الرسالة على واتساب");
+});
+</script>
+</body>
+</html>
